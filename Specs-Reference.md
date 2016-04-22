@@ -29,7 +29,8 @@ Defines details regarding the generation of the report
 report:
   name: report1      # [Optional] The name of the report (defaults to test name)
   path: /path        # [Optional] Were to write the report at
-  output: /path      # [Optional] If defined, keep the standard output/error of the run there
+  keep_output: /path # [Optional] If defined, keep the STDOUT/ERR of the application
+                                  in a logfile in the path specified.
 ```
 
 ### `globals:`
