@@ -10,6 +10,7 @@ Run the application on a remote node over SSH.
     access:
       - class: robob.access.ssh
         username: user            # [Required] The username to use
+        host: hostname            # [Optional] Override hostname 
         password: pass            # [Optional] The keyboard-interactive password
         key: /path/to/keyfile     # [Optional] Path to the private key file
 ```
