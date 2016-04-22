@@ -148,8 +148,13 @@ streams:
     app: app1         # [Required] The app to run
     delay: 1[s|m|h]   # [Optional] How long to wait before starting this stream
     enabled: true     # [Optional] Enable or disable this stream (useful when combined with macro)
+    streamlets: [ ]   # [Optional] Use one or more streamlets in this stream
+    streamlets:
+      - streamlet: n  # [Optional] Another syntax to specify a streamlet with the additional
+        define:       #            ability to define variables in streamlet scope
+          var: value
     define:           # [Optional] Define a variable in this scope
       macro: value
-    alias:            # [Optional] Rename metrics collected in this context to a different name
-      new_name: old_name
+    alias:            # [Optional] Rename metrics from app and streamlet parsers
+      old_name: new_name
 ```
