@@ -22,6 +22,15 @@ notes:
   Scope: Bandwidth measurements
 ```
 
+
+### `globals:`
+Defines global variables visible in macros all around the specifications.
+
+```yaml
+globals:
+   bind_ip: 192.168.1.1  # Makes ${bind_ip} available everywhere
+```
+
 ### `metrics:`
 Which metrics is the test observing. These metrics will be included on the final report. You can specify various configuration options for each metric in order to properly format it's value.
 
@@ -40,7 +49,10 @@ metrics:
     dec: 2             # [Optional] In case of float values, the number of decimals
     showunits: false   # [Optional] Set to 'true' to show units on every occurance
                        #            of this metric rather than only in the title.
-    aggregate: []      # [Optional] One or more aggregation objects fo this metric
+    aggregate: []      # [Optional] One or more aggregation objects for this metric
+    aggregate:
+      - class: ...     # [Optional] You can also configure each aggregator using this
+        ...            #            syntax.
 ```
 
 ### `test-cases:`
@@ -61,7 +73,18 @@ Refer to [Access Classes](Class-Reference#Access) for more details regarding the
 machines:
   - name: machine1     # [Required] Machine name
     host: 192.168.1.1  # [Required] Hostname or IP of the machine
-    access: [ ]        # [Required] One or more access mechanisms
+    access:            # [Required] One or more access mechanisms
+      - class: ...     # [Required] Name of the access class to sue
+        ...            # Each class has it's own specifics 
+```
+
+### `environments:`
+Defines the environment variable groups used in the applications. Each group can be used by one or more applications.
+
+```yaml
+environments:
+  env1:                     # The name of the environment variable group
+    LD_LIBARY_PATH: ".."    # The variables to expose to the application
 ```
 
 ### `applications:`
@@ -72,6 +95,7 @@ apps:
   - name: app1        # [Required] App name
     binary: /path/to  # [Required] Path to application binary
     args: [ ]         # [Optional] An array of arguments to pass to the binary
+    env: env1         # [Optional] Which environment variable group to use
     parser: parser1   # [Optional] The name of the output parser to use
     parsers: [ ]      # [Optional] An array of output parsers to use
 ```
@@ -79,13 +103,13 @@ apps:
 ### `parsers:`
 Defines the parsers and configures them in order to parse the application output and update the metrics accordingly.
 
+Refer to [Parser Classes](Class-Reference#Parser) for more details regarding the possible values of the `class` property.
+
 ```yaml
-apps:
-  - name: app1        # [Required] App name
-    binary: /path/to  # [Required] Path to application binary
-    args: [ ]         # [Optional] An array of arguments to pass to the binary
-    parser: parser1   # [Optional] The name of the output parser to use
-    parsers: [ ]      # [Optional] An array of multiple parsers to use
+parsers:
+  - name: app1        # [Required] Parser name
+    class: robob...   # [Required] Class name of this parser
+    ...               # Each class has it's own specific configuration
 ```
 
 ### `streamlets:`
@@ -102,7 +126,21 @@ streamlets:
           sleep
        done
     title: Streamlet 1 # [Optional] Human-readable streamlet name
-    parser: parser1   # [Optional] The name of the output parser to use
-    parsers: [ ]      # [Optional] An array of multiple parsers to use
+    parser: parser1    # [Optional] The name of the output parser to use
+    parsers: [ ]       # [Optional] An array of multiple parsers to use
 ```
 
+### `streams:`
+The streams to open for running the test. Each stream is a separate application on a separate node.
+
+```yaml
+streams:
+  - node: node1       # [Required] Node on which to run the app
+    app: app1         # [Required] The app to run
+    delay: 1[s|m|h]   # [Optional] How long to wait before starting this stream
+    enabled: true     # [Optional] Enable or disable this stream (useful when combined with macro)
+    define:           # [Optional] Define a variable in this scope
+      macro: value
+    alias:            # [Optional] Rename metrics collected in this context to a different name
+      new_name: old_name
+```
