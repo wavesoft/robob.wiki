@@ -71,3 +71,37 @@ Calculate the sum of all individual metrics.
 ```
 
 ## Parser
+Parser classes are responsible for reading the application's output and extracting the metrics being observed.
+
+### `robob.parser.split`
+Simple parser that splits lines using a given delimited and returning the columns of interest. This is particularly useful on parsing outputs of tabular data.
+
+```yaml
+    parser:
+      - class: robob.parser.split
+        separator: "\s"             # [Optional] The regex expression to split columns with
+        anchor: ""                  # [Optional] Expression to reset line counter to 0
+        match:
+          - name: sample            # Match on exact line/column
+            line: 1
+            col: 1
+          - name: sample2           # Match column X on every line
+            col: 1
+          - name: sample3           # Get the column X of a line that contains
+            anchor: "name:"         # the given string anchor
+            col: 1
+```
+
+### `robob.parser.regex`
+Advanced parser that tries to match a regular expression on each input line.
+
+Each metric is defined using the named group sytnax : `(?<name> ... )` as defined in [Python re reference](https://docs.python.org/2/library/re.html#regular-expression-syntax).
+
+```yaml
+    parser:
+      - class: robob.parser.regex
+        match:
+          - "^.*?bandwidth: (?P<metric_name>[0-9\\.]+).*$"
+```
+
+
