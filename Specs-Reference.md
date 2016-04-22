@@ -148,7 +148,9 @@ streams:
   - node: node1       # [Required] Node on which to run the app
     app: app1         # [Required] The app to run
     delay: 1[s|m|h]   # [Optional] How long to wait before starting this stream
+    timeout: 0[s|m|h] # [Optional] How long to wait before stopping the stream due to timeout
     enabled: true     # [Optional] Enable or disable this stream (useful when combined with macro)
+    filter: [ ]       # [Optional] Track only the specified metrics and not everything what parsers detect
     streamlets: [ ]   # [Optional] Use one or more streamlets in this stream
     streamlets:
       - streamlet: n  # [Optional] Another syntax to specify a streamlet with the additional
