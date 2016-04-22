@@ -34,7 +34,7 @@ globals:
 ### `metrics:`
 Which metrics is the test observing. These metrics will be included on the final report. You can specify various configuration options for each metric in order to properly format it's value.
 
-While the test runs, roBob collects a series of values along with their timestamp that are later processed by an aggregator class in order to produce the final value of each metric. Refer to [Aggregate Classes](Class-Reference#Aggregate) for more details regarding the possible values of the `aggregate` property.
+While the test runs, roBob collects a series of values along with their timestamp that are later processed by an aggregator class in order to produce the final value of each metric. Refer to [Aggregate Classes](Class-Reference#aggregate) for more details regarding the possible values of the `aggregate` property.
 
 By default roBob will calculate the average of the values.
 
@@ -67,7 +67,7 @@ test-cases:
 ### `nodes:`
 Defines the machines involved in the test:
 
-Refer to [Access Classes](Class-Reference#Access) for more details regarding the possible values of the `access` property.
+Refer to [Access Classes](Class-Reference#access) for more details regarding the possible values of the `access` property.
 
 ```yaml
 machines:
@@ -103,7 +103,7 @@ apps:
 ### `parsers:`
 Defines the parsers and configures them in order to parse the application output and update the metrics accordingly.
 
-Refer to [Parser Classes](Class-Reference#Parser) for more details regarding the possible values of the `class` property.
+Refer to [Parser Classes](Class-Reference#parser) for more details regarding the possible values of the `class` property.
 
 ```yaml
 parsers:
