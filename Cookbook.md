@@ -20,7 +20,7 @@ node:
 
 Streamlets expose some metrics in the global scope. If you want to specialize them in a specific stream you can use the `alias` keyword to rename the metrics:
 
-```
+```yaml
 metrics:
   - name: node1.load
     title: CPU Load of node 1
@@ -41,4 +41,36 @@ stream:
       - streamlet: uptime
         alias:
           load: node2.load      
+```
+
+## 3. Separating Configuration
+
+In roBob is possible to load other configuration files, therefore it's possible to separate your configuration into different re-usable files. For example:
+
+You can keep the application generic configuration in `application.yaml`:
+```yaml
+environments:
+   myapp.env:
+     LD_LIBRARY_PATH: "/lib:/usr/lib:/usr/local/lib:/opt/special/lib"
+
+parsers:
+  - name: myapp.parser
+    class: robob.parser.regex
+    match:
+      - "^.*?Bandwidth: (?P<bandwidth>[0-9\.]+).*$"
+apps:
+  - name: myapp
+    binary: /path/to/binary
+    env: myapp.env
+    parser: myapp.parser
+```
+
+And you can use it in your `main.yaml`:
+```yaml
+load:
+  - application.yaml
+
+...
+streams:
+  - app: myapp
 ```
