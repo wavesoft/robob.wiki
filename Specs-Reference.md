@@ -156,6 +156,8 @@ streams:
       - streamlet: n  # [Optional] Another syntax to specify a streamlet with the additional
         define:       #            ability to define variables in streamlet scope
           var: value
+        alias:        # [Optional] Rename metrics streamlet parsers
+          old_name: new_name
     define:           # [Optional] Define a variable in this scope
       macro: value
     alias:            # [Optional] Rename metrics from app and streamlet parsers
