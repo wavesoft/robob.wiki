@@ -15,3 +15,30 @@ node:
          username: username-for-gateway
          password/key: secret
 ```
+
+## 2. Re-using a streamlet to another stream
+
+Streamlets expose some metrics in the global scope. If you want to specialize them in a specific stream you can use the `alias` keyword to rename the metrics:
+
+```
+metrics:
+  - name: node1.load
+    title: CPU Load of node 1
+  - name: node2.load
+    title: CPU Load of node 2
+
+stream:
+  - app: myapp
+    node: node1
+    streamlets:
+      - streamlet: uptime
+        alias:
+          load: node1.load      
+
+  - app: myapp
+    node: node2
+    streamlets:
+      - streamlet: uptime
+        alias:
+          load: node2.load      
+```
