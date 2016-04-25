@@ -3,4 +3,5 @@
 Welcome to **roBob** wiki!
 
 * If you are new here, you can start from the [[Simple Example]]
-* If you forgot a specification you can check the [[Specs Reference]] page.
+* If you are trying to solve a particular problem, have a look on [[Cookbook]] page.
+* If you want to have a look to the full syntax of the specs file, check the [[Specs Reference]] page.
