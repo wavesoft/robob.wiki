@@ -1,4 +1,4 @@
-## Nested SSH Access
+## 1. Nested SSH Access
 
 Let's say that you are trying to access a node that is inside a private network for which you need to SSH into a gateway first. You can achieve this by nesting two SSH accessors:
 
