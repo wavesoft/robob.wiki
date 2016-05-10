@@ -74,3 +74,39 @@ load:
 streams:
   - app: myapp
 ```
+
+## 4. Creating files before running application
+
+Some applications might need a more complicate configuration file instead of command-line arguments. To satisfy their needs you can instruct robob to create a file before it runs the application using the `files` property in the application:
+
+For example:
+```yaml
+apps:
+  - name: myapp
+    binary: /path/to/binary
+    args: [ "--config", "${app.files.config.path}" ]
+    files:
+      - name: config
+        path: "/tmp/config.json"
+        contents: |
+          {
+             "config-1": "${value}",
+             "ip": "${nodes.node1.address}"
+          }
+```
+
+The file contents, just like any property in the specs file can have macros that will be replaced at runtime. If no `path` argument is specified, robob will create a temporary file name for your file and store it under the `${app.files.xxxx.path}` property. Optionally, you can specify an extension if your application is sensitive to it:
+```yaml
+apps:
+  - name: myapp
+    binary: /path/to/binary
+    args: [ "--config", "${app.files.config.path}" ]
+    files:
+      - name: config
+        ext: ".json"
+        contents: |
+          {
+             "config-1": "${value}",
+             "ip": "${nodes.node1.address}"
+          }
+```
