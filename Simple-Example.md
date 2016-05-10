@@ -1,3 +1,4 @@
+_NOTE: We assume you have already installed robob. If not, have a look on the [[Installation]] page_
 
 Let's say that you are curious to measure the bandwidth between some machines for different TCP window sizes. If you had to run this test manually you would need to run the following commands:
 
