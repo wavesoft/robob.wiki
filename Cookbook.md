@@ -95,7 +95,7 @@ apps:
           }
 ```
 
-The file contents, just like any property in the specs file can have macros that will be replaced at runtime. If no `path` argument is specified, robob will create a temporary file name for your file and store it under the `${app.files.xxxx.path}` property. Optionally, you can specify an extension if your application is sensitive to it:
+The file contents, just like any property in the specs file can have macros that will be replaced at runtime. If no `path` argument is specified, robob will create a temporary file name for your file and store it under the `${app.files.xxxx.path}` property. Optionally, you can specify an extension through `suffix` if your application is sensitive to it:
 ```yaml
 apps:
   - name: myapp
@@ -103,7 +103,7 @@ apps:
     args: [ "--config", "${app.files.config.path}" ]
     files:
       - name: config
-        ext: ".json"
+        suffix: ".json"
         contents: |
           {
              "config-1": "${value}",
