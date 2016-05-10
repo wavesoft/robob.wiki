@@ -60,7 +60,7 @@ metrics:
     showunits: false   # [Optional] Set to 'true' to show units on every occurance
                        #            of this metric rather than only in the title.
     aggregate: []      # [Optional] One or more aggregation objects for this metric
-    aggregate:
+    aggregate:         #
       - class: ...     # [Optional] You can also configure each aggregator using this
         ...            #            syntax.
 ```
