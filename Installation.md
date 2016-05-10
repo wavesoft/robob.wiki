@@ -1,16 +1,14 @@
-Installing robob is quite straightforward. Assuming that you have already `python` and `virtualenv` installed, you can create a local installation like so:
+RoBOB is available on PyPI so it's straightforward to install it. We would recommend however to work in an isolated `virtualenv`:
 
 ```
-git clone https://github.com/wavesoft/robob.git
-cd robob
 virtualenv env
 source env/bin/activate
-pip install -r requirements.txt
+pip install robob
 ```
 
 You are now ready to start running your benchmarks like so:
 ```
-./robob.py <path to benchmark>
+robob <path to benchmark>
 ```
 
 ## Troubleshooting
