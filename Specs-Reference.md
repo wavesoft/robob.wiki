@@ -109,10 +109,12 @@ apps:
     parser: parser1   # [Optional] The name of the output parser to use
     parsers: [ ]      # [Optional] An array of output parsers to use
     files:            # [Optional] Create the given file(s) with the specified
-                                   contents before running the application
+                      #            contents before running the application
       - name: file1   # [Required] The name of the file
         contents: ..  # [Required] The contents of the file (macros supported)
-        temp: yes|no  # [Optional] If 'yes' the file will have a random path
+        path: /..     # [Optional] The full path to the file to create. If missing 
+                      #            a random file name will be generated
+        suffix: .tmp  # [Optional] Use a custom suffix when generating random file
 ```
 
 ### `parsers:`
