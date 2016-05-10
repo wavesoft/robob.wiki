@@ -63,6 +63,8 @@ metrics:
     aggregate:         #
       - class: ...     # [Optional] You can also configure each aggregator using this
         ...            #            syntax.
+    stdin: |           # [Optional] Send the specified payload to standard input
+       ...
 ```
 
 ### `test-cases:`
