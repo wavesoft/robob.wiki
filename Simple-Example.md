@@ -13,14 +13,14 @@ Then check their output, write it down, then repeat the test multiple times for 
 
 ## Creating `iperf.yaml` specs
 
-You could start by defining your `metrics` and your `test-case`:
+You could start by defining your `metrics` and your `test-cases`:
 
 ```yaml
 metrics:
   - name: bandwidth
     units: "MB/s"
 
-test-case:
+test-cases:
   window_size: [ 64, 128, 256, 512, 1024, 2048 ]
 ```
 
@@ -149,7 +149,7 @@ metrics:
     units: "B/s"
 
 # Which test cases are we going to run
-test-case:
+test-cases:
   window_size: [ 64, 128, 256, 512, 1024, 2048 ]
 
 # Which nodes are involved on this test
