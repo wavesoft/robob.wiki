@@ -73,16 +73,16 @@ But it's command-line must change now for every test. And this hard-coded IP add
 apps:
   - name: iperf_server
     binary: /usr/bin/iperf
-    args: [ "-y", "C", "-s", "-w", "${window-size}" ]
+    args: [ "-y", "C", "-s", "-w", "${window_size}" ]
 
   - name: iperf_client
     binary: /usr/bin/iperf
-    args: [ "-y", "C", "-c", "${remote}", "-w", "${window-size}" ]
+    args: [ "-y", "C", "-c", "${remote}", "-w", "${window_size}" ]
 ```
 
 _If you want to learn more about macros, you can have a look on the [[Macros & Expressions]] page._
 
-The `${remote}` macro is not yet defined, but don't worry about it yet. The `${window-size}` macro will change with the current value of the window size for every test.
+The `${remote}` macro is not yet defined, but don't worry about it yet. The `${window_size}` macro will change with the current value of the window size for every test.
 
 Now there is one last piece left: We need to tell roBob how to parse iperf's output. Having a look on a typical `iperf -y C` output (using CSV-like representation) we see the following:
 
@@ -111,12 +111,12 @@ And we need to attach this parser to the application:
 apps:
   - name: iperf_server
     binary: /usr/bin/iperf
-    args: [ "-y", "C", "-s", "-w", "${window-size}" ]
+    args: [ "-y", "C", "-s", "-w", "${window_size}" ]
     parser: iperf_parser
 
   - name: iperf_client
     binary: /usr/bin/iperf
-    args: [ "-y", "C", "-c", "${remote}", "-w", "${window-size}" ]
+    args: [ "-y", "C", "-c", "${remote}", "-w", "${window_size}" ]
     parser: iperf_parser
 ```
 
@@ -172,12 +172,12 @@ nodes:
 apps:
   - name: iperf_server
     binary: /usr/bin/iperf
-    args: [ "-y", "C", "-s", "-w", "${window-size}" ]
+    args: [ "-y", "C", "-s", "-w", "${window_size}" ]
     parser: iperf_parser
 
   - name: iperf_client
     binary: /usr/bin/iperf
-    args: [ "-y", "C", "-c", "${remote}", "-w", "${window-size}" ]
+    args: [ "-y", "C", "-c", "${remote}", "-w", "${window_size}" ]
     parser: iperf_parser
 
 # How to parse their output
