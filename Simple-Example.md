@@ -80,6 +80,8 @@ apps:
     args: [ "-y", "C", "-c", "${remote}", "-w", "${window-size}" ]
 ```
 
+_If you want to learn more about macros, you can have a look on the [[Macros & Expressions]] page._
+
 The `${remote}` macro is not yet defined, but don't worry about it yet. The `${window-size}` macro will change with the current value of the window size for every test.
 
 Now there is one last piece left: We need to tell roBob how to parse iperf's output. Having a look on a typical `iperf -y C` output (using CSV-like representation) we see the following:
