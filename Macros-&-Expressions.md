@@ -38,7 +38,7 @@ ${property.name|default_value}
 
 ## Expressions
 
-You can also evaluate simple expressions inside a macro. An expression is considered a macro that contains any character of the following: `()+-/*^`. For example:
+You can also evaluate simple expressions inside a macro. An expression is considered a macro that contains any character of the following: `()+-/*^%`. For example:
 
 ```sh
 ${property.name * another.property}
@@ -46,4 +46,4 @@ ${property.size / 4}
 ${first.property + second.property / (third.property * fourth.property)}
 ```
 
-The following functions are also available: `int()`, `float()` and `str()`.
+The following functions are also available: `str()`, `int()`, `float()`, `round()` and `pow()`.
