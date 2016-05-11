@@ -45,3 +45,5 @@ ${property.name * another.property}
 ${property.size / 4}
 ${first.property + second.property / (third.property * fourth.property)}
 ```
+
+The following functions are also available: `int()`, `float()` and `str()`.
