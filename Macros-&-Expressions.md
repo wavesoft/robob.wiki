@@ -4,6 +4,8 @@
 ${property}
 ```
 
+A property name can only contain alphanumerical characters and the symbols `.` and `_`. Anything else will be considered an expression and will lead into unexpected problems.
+
 ## Property Namespaces
 
 Properties are grouped in different namespaces:
