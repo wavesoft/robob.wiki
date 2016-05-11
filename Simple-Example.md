@@ -204,5 +204,5 @@ streams:
 Now we are ready to save our specifications and start the test!
 
 ```
-~$ robob.py iperf.yaml
+~$ robob iperf.yaml
 ```
