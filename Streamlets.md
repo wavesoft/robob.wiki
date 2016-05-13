@@ -9,6 +9,7 @@ A streamlet is defined in the [`streamlets`](Specs-Reference#streamlets) configu
 ```yaml
 streamlets:
    - name: my_streamlet
+     parser: my_streamlet_parser
      script: |
         while true; do
            # Collect the metric and echo it's measurement
@@ -18,4 +19,20 @@ streamlets:
         done
 ```
 
-The contents of the `script` property is a bash code fragment that should echo it's measurements. 
+The contents of the `script` property is a bash code fragment that should write on STDOUT it's measurements. These measurements are parsed by the `parser` defined and made available to the test results.
+
+## Using
+
+To use a streamlet you need first load it and then use it in your stream like so:
+
+```yaml
+load:
+  - path/to/my_streamlet.yaml
+
+streams:
+  - ...
+    streamlets:
+      - name: my_streamlet
+        alias:
+          streamlet_metric: my_metric
+```
